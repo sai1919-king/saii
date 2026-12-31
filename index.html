@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#281126">
+<title>A New Year Surprise for Sai ♡</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:#fff4f8}
+body{min-height:100vh;background:#170d1b;overflow-x:hidden}
+#backdrop{position:fixed;inset:0;z-index:-2;background-position:center;background-size:cover;filter:blur(2px);transform:scale(1.04);transition:background-image 1.2s}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#170b20c9,#3d1639b8,#100b20d9)}
+.page{display:none;min-height:100svh;padding:24px 14px;align-items:center;justify-content:center}.page.active{display:flex;animation:fade .7s}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel{width:min(720px,100%);padding:clamp(24px,6vw,52px);text-align:center;border:1px solid #ffffff55;border-radius:26px;background:#210f24d9;backdrop-filter:blur(13px);box-shadow:0 20px 70px #0008}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffc1d8}
+h1{font-size:clamp(2.3rem,8vw,4.4rem);font-weight:normal;line-height:1.05;margin:15px 0;color:#fff1f7}
+p{font-size:clamp(1rem,3.5vw,1.2rem);line-height:1.75;color:#f8dce8}
+input{width:min(390px,100%);padding:15px;border-radius:999px;border:1px solid #ffb4d0;background:#fff8fb;text-align:center;font-size:17px;margin:12px 0}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#ffb2d0,#ff4f91);color:#40132b;font-weight:bold;font-size:15px;margin:7px;cursor:pointer}
+.secondary{background:#ffffff18;color:#ffe5ef;border:1px solid #ffffff55}
+.heart{font-size:34px;color:#ff9bc3}.video{width:min(520px,100%);height:min(60vh,570px);min-height:280px;object-fit:contain;background:#100914;border-radius:20px;border:1px solid #ffffff44}
+.note{max-width:560px;margin:24px auto 0;padding:24px 22px;text-align:left;border-radius:18px;background:linear-gradient(145deg,#fff0f5,#f9dce9);color:#65304c;box-shadow:0 12px 40px #0004}
+.note h2{text-align:center;color:#9a315e;font-weight:normal}.note p{color:#65304c;font-size:1.06rem;overflow-wrap:anywhere}
+.nav{margin-top:22px}.fireworks{font-size:clamp(2rem,9vw,4rem);color:#ffc1d8;text-shadow:0 0 22px #ff4f91;letter-spacing:.15em}
+.tiny{font:12px Arial,sans-serif;color:#f9c8dc;opacity:.85}
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+<section class="page active" id="p1"><div class="panel"><div class="heart">♥</div><div class="eyebrow">A little surprise is waiting</div><h1>Before we begin...</h1><p>There's a tiny New Year surprise made just for you.</p><input id="visitor" placeholder="Enter your name" aria-label="Enter your name"><br><button onclick="start()">Open your surprise ✨</button><p class="tiny">Made with a little thought and lots of good wishes ♡</p></div></section>
+<section class="page" id="p2"><div class="panel"><div class="eyebrow">A collection of little memories</div><h1 id="forSai">For Sai ♥</h1><p>Every picture holds a moment worth keeping.</p><video class="video" controls playsinline preload="metadata" poster="photos/photo01.jpg"><source src="Sai_Photo_Memories_Updated.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="nav"><button onclick="go(3)">Continue to Notes 1 ♥</button></div></div></section>
+<section class="page" id="p3"><div class="panel"><div class="heart">♡</div><div class="eyebrow">A note from the heart</div><h1>Notes 1</h1><div class="note"><h2>Something I want to tell you...</h2><p>saii neeku nachani vishayam enti antey kontha mandhi frnds ostharu chala close avtharu kani mala elipotharu, oka sari vunatu inko sari vundaru ani chepav ee year lo neeku vacha frnds evaru ala vundaru ani anukuntuna 😁</p></div><div class="nav"><button class="secondary" onclick="go(2)">← Memories</button><button onclick="go(4)">One more surprise →</button></div></div></section>
+<section class="page" id="p4"><div class="panel"><div class="fireworks">✦ ✧ ✦</div><div class="eyebrow">A brand-new chapter begins</div><h1>Happy New Year, Sai! 🎊</h1><p>May this year bring you beautiful moments, peaceful days, big smiles, and countless reasons to be happy. ♡</p><div class="note"><h2>Notes 2</h2><p>saii happy new year 🎊 and ee picodu prathi year wait chesthadu neeku love meedha interest vachey antha varuku 😛💓</p></div><div class="nav"><button class="secondary" onclick="go(3)">← Notes 1</button><button onclick="go(1)">Replay from beginning ↻</button></div></div></section>
+<script>
+const backgrounds=Array.from({length:11},(_,i)=>'photos/photo'+String(i+1).padStart(2,'0')+'.jpg');
+let bgIndex=0;function setBg(){document.getElementById('backdrop').style.backgroundImage='url("'+backgrounds[bgIndex]+'")';bgIndex=(bgIndex+1)%backgrounds.length}
+setBg();setInterval(setBg,5000);
+function go(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo(0,0)}
+function start(){let n=document.getElementById('visitor').value.trim();document.getElementById('forSai').textContent='For Sai ♥'+(n?' — from '+n:'');go(2)}
+</script>
+</body></html>
