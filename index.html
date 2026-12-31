@@ -7,8 +7,9 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:#fff4f8}
 body{min-height:100vh;background:#170d1b;overflow-x:hidden}
-#backdrop{position:fixed;inset:0;z-index:-2;background-position:center;background-size:cover;filter:blur(2px);transform:scale(1.04);transition:background-image 1.2s}
-body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#170b20c9,#3d1639b8,#100b20d9)}
+#backdrop{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 78% 19%,#fff2d8 0 4.4%,#f8c7db 4.6%,#d89abf 5.4%,transparent 11%),radial-gradient(ellipse at 78% 22%,#f9c9df55,transparent 28%),radial-gradient(ellipse at 18% 82%,#a64e9a66,transparent 34%),linear-gradient(160deg,#080d28 0%,#21123d 43%,#4b2050 72%,#120e2b 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#10091c00 0 30%,#08081766 100%),linear-gradient(135deg,#170b2030,#3d163930,#100b2050)}
+#backdrop:before{content:"";position:absolute;left:50%;bottom:-8%;width:min(48vw,330px);height:min(66vh,520px);transform:translateX(-50%);background:radial-gradient(ellipse at 50% 13%,#090817 0 13%,transparent 13.5%),radial-gradient(ellipse at 50% 38%,#090817 0 23%,transparent 23.5%),linear-gradient(90deg,transparent 0 18%,#090817 18% 82%,transparent 82%);opacity:.78;filter:blur(2px)}#backdrop:after{content:"✦     ·        ✧          ·       ✦        ·       ✧";position:absolute;inset:8% 5% auto;color:#fff2dc;font-size:clamp(14px,2vw,22px);letter-spacing:1.4em;text-shadow:0 0 12px #fff}
 .page{display:none;min-height:100svh;padding:24px 14px;align-items:center;justify-content:center}.page.active{display:flex;animation:fade .7s}
 @keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .panel{width:min(720px,100%);padding:clamp(24px,6vw,52px);text-align:center;border:1px solid #ffffff55;border-radius:26px;background:#210f24d9;backdrop-filter:blur(13px);box-shadow:0 20px 70px #0008}
@@ -32,7 +33,6 @@ button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient
 <section class="page" id="p3"><div class="panel"><div class="heart">♡</div><div class="eyebrow">A note from the heart</div><h1>Notes 1</h1><div class="note"><h2>Something I want to tell you...</h2><p>saii neeku nachani vishayam enti antey kontha mandhi frnds ostharu chala close avtharu kani mala elipotharu, oka sari vunatu inko sari vundaru ani chepav ee year lo neeku vacha frnds evaru ala vundaru ani anukuntuna 😁</p></div><div class="nav"><button class="secondary" onclick="go(2)">← Memories</button><button onclick="go(4)">One more surprise →</button></div></div></section>
 <section class="page" id="p4"><div class="panel"><div class="fireworks">✦ ✧ ✦</div><div class="eyebrow">A brand-new chapter begins</div><h1>Happy New Year, Sai! 🎊</h1><p>May this year bring you beautiful moments, peaceful days, big smiles, and countless reasons to be happy. ♡</p><div class="note"><h2>Notes 2</h2><p>saii happy new year 🎊 and ee picodu prathi year wait chesthadu neeku na meedha interest vachey antha varuku 😛💓</p></div><div class="nav"><button class="secondary" onclick="go(3)">← Notes 1</button><button onclick="go(1)">Replay from beginning ↻</button></div></div></section>
 <script>
-document.getElementById('backdrop').style.backgroundImage='url("moonlit-romance.jpg")';
 function go(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo(0,0)}
 function start(){let n=document.getElementById('visitor').value.trim();document.getElementById('forSai').textContent='For Sai ♥'+(n?' — from '+n:'');go(2)}
 </script>
